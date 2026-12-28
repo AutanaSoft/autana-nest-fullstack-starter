@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
 import { act, render, screen } from "@testing-library/react"
+import { cleanStores } from "nanostores"
 import { createMemoryRouter, RouterProvider } from "react-router"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest"
 
 import { http, HttpResponse } from "msw"
 
@@ -20,6 +21,8 @@ const otherSession = {
 }
 
 afterEach(() => vi.unstubAllGlobals())
+// `vi.resetModules()` crea otro cliente, y `setup.ts` libera ese en lugar del que usan las demás pruebas.
+afterAll(() => cleanStores(authClient.$store.atoms.session))
 
 // Cambia la sesión con la aplicación ya montada, como hace el cliente al volver a consultarla.
 function changeSession(next: object | null) {
