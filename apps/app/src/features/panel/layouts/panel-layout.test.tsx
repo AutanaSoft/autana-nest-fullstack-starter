@@ -1,10 +1,11 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { render, screen } from "@testing-library/react"
+import { useQuery } from "@tanstack/react-query"
+import { act, render, screen } from "@testing-library/react"
 import { createMemoryRouter, RouterProvider } from "react-router"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { http, HttpResponse } from "msw"
 
+import { authClient } from "@/lib/auth-client"
 import { stubMatchMedia } from "@/test/match-media"
 import { mockSession } from "@/test/mock-session"
 import { server } from "@/test/server"
@@ -13,21 +14,40 @@ import { PanelLayout } from "./panel-layout"
 
 const session = { session: { id: "s1", token: "t" }, user: { id: "u1", name: "Ana Ruiz", email: "ana@mail.com" } }
 
+const otherSession = {
+  session: { id: "s2", token: "t2" },
+  user: { id: "u2", name: "Luis Paz", email: "luis@mail.com" },
+}
+
 afterEach(() => vi.unstubAllGlobals())
 
-function renderAt(path: string) {
+// Cambia la sesión con la aplicación ya montada, como hace el cliente al volver a consultarla.
+function changeSession(next: object | null) {
+  server.use(http.get("*/v1/auth/get-session", () => HttpResponse.json(next)))
+  act(() => authClient.$store.notify("$sessionSignal"))
+}
+
+// La primera consulta responde y las siguientes quedan pendientes: lo que se vea después sale de la caché.
+function createPrivateData() {
+  const queryFn = vi
+    .fn<() => Promise<string>>()
+    .mockResolvedValueOnce("Datos de Ana")
+    .mockReturnValue(new Promise(() => {}))
+  return function PrivateData() {
+    const query = useQuery({ queryKey: ["private"], queryFn })
+    return <p>{query.data ?? "Cargando datos"}</p>
+  }
+}
+
+function renderAt(path: string, content = <p>Contenido del panel</p>) {
   const router = createMemoryRouter(
     [
-      { path: "/account", Component: PanelLayout, children: [{ index: true, element: <p>Contenido del panel</p> }] },
+      { path: "/account", Component: PanelLayout, children: [{ index: true, element: content }] },
       { path: "/auth/sign-in", element: <p>Pantalla de acceso</p> },
     ],
     { initialEntries: [path] }
   )
-  render(
-    <QueryClientProvider client={new QueryClient()}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
-  )
+  render(<RouterProvider router={router} />)
   return router
 }
 
@@ -41,6 +61,35 @@ describe("PanelLayout", () => {
     expect(await screen.findByText("Contenido del panel")).toBeInTheDocument()
     expect(screen.getByText("ana@mail.com")).toBeInTheDocument()
     expect(router.state.location.pathname).toBe("/account")
+  })
+
+  it("si la sesión caduca, quien entra después no ve los datos del usuario anterior", async () => {
+    stubMatchMedia()
+    await mockSession(session)
+    const PrivateData = createPrivateData()
+    const router = renderAt("/account", <PrivateData />)
+    expect(await screen.findByText("Datos de Ana")).toBeInTheDocument()
+
+    changeSession(null)
+    expect(await screen.findByText("Pantalla de acceso")).toBeInTheDocument()
+    await mockSession(otherSession)
+    await act(() => router.navigate("/account"))
+
+    expect(await screen.findByText("luis@mail.com")).toBeInTheDocument()
+    expect(screen.getByText("Cargando datos")).toBeInTheDocument()
+  })
+
+  it("si otro usuario entra desde otra pestaña, no ve los datos del anterior", async () => {
+    stubMatchMedia()
+    await mockSession(session)
+    const PrivateData = createPrivateData()
+    renderAt("/account", <PrivateData />)
+    expect(await screen.findByText("Datos de Ana")).toBeInTheDocument()
+
+    changeSession(otherSession)
+
+    expect(await screen.findByText("luis@mail.com")).toBeInTheDocument()
+    expect(screen.getByText("Cargando datos")).toBeInTheDocument()
   })
 
   it("mientras comprueba la sesión por primera vez muestra un indicador de carga", async () => {
