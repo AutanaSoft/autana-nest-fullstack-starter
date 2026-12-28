@@ -38,7 +38,7 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 
 ## Comprobación
 
-Desde la raíz: `npm run check` y `npm test`. Solo esta aplicación: `npm test -w app`.
+Pruebas del frontend, desde la raíz: `npm test -w app`. No necesitan la API ni PostgreSQL.
 
 ## Guías
 

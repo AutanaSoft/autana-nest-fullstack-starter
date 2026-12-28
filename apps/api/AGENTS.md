@@ -41,7 +41,7 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 
 ## Comprobación
 
-Desde la raíz: `npm run check` y `npm test`. Para iterar sin PostgreSQL: `npm run test:unit -w api`.
+Pruebas de la API, desde la raíz: `npm test -w api`. Para iterar sin PostgreSQL: `npm run test:unit -w api`.
 
 ## Guías
 
