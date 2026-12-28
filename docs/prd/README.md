@@ -1,8 +1,8 @@
 # Requisitos del producto (PRD)
 
 Esta carpeta guarda los documentos de requisitos del producto: qué problema se resuelve, para quién, qué reglas aplican
-y cómo se comprueba que está resuelto. No describe cómo se implementa: eso va en
-[arquitectura](../arquitectura/README.md) y en los [planes](../plans/README.md).
+y cómo se comprueba que está resuelto. No describe cómo se implementa: eso va en [arquitectura](../arquitectura.md) y en
+los [planes](../plans/README.md).
 
 - Un archivo por funcionalidad o iniciativa, con un nombre que la identifique.
 - [ejemplo-estado-y-cuenta.md](./ejemplo-estado-y-cuenta.md) es un PRD de ejemplo de las páginas de estado y de cuenta

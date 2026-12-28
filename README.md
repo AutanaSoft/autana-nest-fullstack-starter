@@ -28,12 +28,13 @@ Un monorepo listo para clonar y ampliar, con lo mínimo para que un proyecto nue
 - **Web** con React, React Router, TanStack Query y componentes de shadcn/ui sobre Tailwind CSS 4, con un panel privado.
 - **Salud de la API** con `@nestjs/terminus`: comprobaciones públicas de liveness y readiness, y un detalle con sesión.
 - **Páginas de ejemplo** (estado y cuenta) que solo usan la base, para probar la plantilla al levantar un proyecto
-  nuevo. Se sustituyen con la [guía correspondiente](./docs/guias/general/sustituir-paginas-de-ejemplo.md).
+  nuevo. Se sustituyen con la [guía correspondiente](./docs/guias/sustituir-paginas-de-ejemplo.md).
 - **Base de datos** PostgreSQL con Drizzle ORM, migraciones y un comando para reiniciarla en desarrollo.
 - **Pruebas** con Vitest: unitarias y de integración en la API, estas últimas contra una base PostgreSQL real, y
   unitarias y de componentes en el frontend.
 - **Calidad** automatizada con Oxlint, Prettier, markdownlint, Husky, lint-staged y commitlint.
-- **Documentación** de arquitectura (arc42), guías con ejemplos de código y ejemplos de PRD y plan de implementación.
+- **Documentación** breve de arquitectura junto a cada aplicación, guías con ejemplos de código y ejemplos de PRD y plan
+  de implementación.
 
 ## Stack
 
@@ -45,7 +46,7 @@ Un monorepo listo para clonar y ampliar, con lo mínimo para que un proyecto nue
 | Base de datos     | PostgreSQL, Drizzle ORM                                   |
 | Pruebas y calidad | Vitest, Oxlint, Prettier, markdownlint, Husky, commitlint |
 
-Las versiones están en [Restricciones de la arquitectura](./docs/arquitectura/02-restricciones.md).
+Las versiones están en el `package.json` de cada workspace.
 
 ## Estructura
 
@@ -73,21 +74,18 @@ npm run dev
 ```
 
 Antes de arrancar, define `BETTER_AUTH_SECRET` en `apps/api/.env`. El frontend queda en <http://localhost:5173>. Los
-detalles están en la [guía de configuración](./docs/guias/general/configuracion.md).
+detalles están en la [guía de configuración](./docs/guias/configuracion.md).
 
 ## Documentación
 
-- [Arquitectura](./docs/arquitectura/README.md): decisiones, estructura y reglas del código.
-- [Configuración](./docs/guias/general/configuracion.md): variables de entorno y bases de datos.
-- [Comandos](./docs/guias/general/comandos.md): scripts del monorepo y comprobaciones previas al envío de cambios.
-- [Definir una ruta en el backend](./docs/guias/backend/nueva-ruta.md)
-- [Definir una configuración en el backend](./docs/guias/backend/nueva-configuracion.md)
-- [Dividir un servicio por responsabilidad](./docs/guias/backend/nuevo-servicio.md)
-- [Escribir una prueba en el backend](./docs/guias/backend/nueva-prueba.md)
-- [Regenerar y comparar el esquema de Better Auth](./docs/guias/backend/esquema-better-auth.md)
-- [Crear una funcionalidad en el frontend](./docs/guias/frontend/nueva-funcionalidad/README.md)
-- [Añadir componentes de shadcn/ui](./docs/guias/frontend/componentes-shadcn.md)
-- [Sustituir las páginas de ejemplo](./docs/guias/general/sustituir-paginas-de-ejemplo.md)
+- [Arquitectura](./docs/arquitectura.md): mapa del proyecto, límites y pendientes.
+- [Decisiones](./docs/decisiones.md): las que son costosas de revertir.
+- [Configuración](./docs/guias/configuracion.md): variables de entorno, bases de datos y producción.
+- [Comandos](./docs/guias/comandos.md): scripts del monorepo y comprobaciones previas al envío de cambios.
+- [Sustituir las páginas de ejemplo](./docs/guias/sustituir-paginas-de-ejemplo.md)
+- API: [arquitectura](./apps/api/ARCHITECTURE.md) y [reglas y guías](./apps/api/AGENTS.md).
+- Frontend: [arquitectura](./apps/app/ARCHITECTURE.md), [diseño](./apps/app/DESIGN.md) y
+  [reglas y guías](./apps/app/AGENTS.md).
 - [Requisitos del producto (PRD)](./docs/prd/README.md): cómo documentar un producto, con un ejemplo.
 - [Planes de implementación](./docs/plans/README.md): cómo planificar un cambio, con un ejemplo.
 

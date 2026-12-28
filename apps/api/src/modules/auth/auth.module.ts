@@ -7,7 +7,7 @@ import { authConfig, type AuthConfig } from "../../config/auth.config.js"
 import { openApiConfig, type OpenApiConfig } from "../../config/openapi.config.js"
 import type { Database } from "../../database/database.js"
 import { createAuth } from "./auth.js"
-import { UserValidationHook } from "./user-validation.hook.js"
+import { UserValidationHook } from "./hooks/user-validation.hook.js"
 
 // Monta Better Auth en `/v1/auth` como middleware (sin pasar por guards, interceptores ni filtros de Nest) y registra
 // un guard global: toda ruta exige sesión salvo las marcadas con `@AllowAnonymous()`.

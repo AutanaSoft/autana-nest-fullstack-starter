@@ -9,7 +9,8 @@ incluye dos páginas de ejemplo que solo usan esa base y no tienen tablas ni end
   cambiar el nombre.
 
 Puedes conservarlas, sustituirlas o retirarlas. Para crear tus funcionalidades, sigue las guías de
-[backend](../backend/nueva-ruta.md) y [frontend](../frontend/nueva-funcionalidad/README.md).
+[backend](../../apps/api/docs/guias/nueva-ruta.md) y
+[frontend](../../apps/app/docs/guias/nueva-funcionalidad/README.md).
 
 ## Sustituir la página de inicio
 

@@ -1,8 +1,9 @@
 # Dividir un servicio por responsabilidad
 
-Ejemplo genérico que aplica
-[Responsabilidad de los servicios](../../arquitectura/08-conceptos-transversales.md#responsabilidad-de-los-servicios),
-con `<resource>` y `<related>` para dos conceptos de dominio distintos.
+Divide un servicio cuando su nombre contiene "y", cuando inyecta dependencias que solo usa una parte de sus métodos o
+cuando sus pruebas necesitan muchos dobles. La lógica sencilla se queda donde está.
+
+El ejemplo usa `<resource>` y `<related>` para dos conceptos de dominio distintos.
 
 ## Antes: un servicio con varias responsabilidades
 

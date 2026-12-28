@@ -1,9 +1,9 @@
 # Regenerar y comparar el esquema de Better Auth
 
-`packages/database/src/schema/auth.ts` lo genera la CLI de Better Auth y lleva dos personalizaciones, descritas en
-[Datos](../../arquitectura/08-conceptos-transversales.md#datos). Esta guía explica cómo regenerarlo en un archivo
-temporal y compararlo con el actual, por ejemplo al añadir un plugin o al actualizar Better Auth. La comparación solo
-debe mostrar esas dos personalizaciones y los cambios nuevos que haya que incorporar.
+`packages/database/src/schema/auth.ts` lo genera la CLI de Better Auth y lleva dos personalizaciones: las fechas usan
+`timestamptz` y `updated_at` de `session` y `account` tiene `defaultNow()`. Esta guía explica cómo regenerarlo en un
+archivo temporal y compararlo con el actual, por ejemplo al añadir un plugin o al actualizar Better Auth. La comparación
+solo debe mostrar esas dos personalizaciones y los cambios nuevos que haya que incorporar.
 
 ## Regenerar en un archivo temporal
 
@@ -48,4 +48,4 @@ Las diferencias esperadas son el comentario de cabecera, `{ withTimezone: true }
 plugin: incorpórala a `auth.ts` conservando esas dos personalizaciones.
 
 Después borra `auth.cli.config.ts` y `schema.generated.ts`, y regenera la migración como explican los
-[comandos](../general/comandos.md).
+[comandos](../../../../docs/guias/comandos.md).

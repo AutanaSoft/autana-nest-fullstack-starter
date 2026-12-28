@@ -32,6 +32,9 @@ export function useCreateProductMutation() {
 }
 ```
 
+Los filtros y la página viven en la URL. Un valor ausente o inválido se sustituye por el predeterminado, y el
+predeterminado no se escribe.
+
 ```ts
 // features/products/hooks/use-product-filters.ts
 import { useSearchParams } from "react-router"
