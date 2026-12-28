@@ -76,6 +76,8 @@ su propio formato de error.
 - **Un fallo de red no cierra la sesión.** El panel muestra un aviso y solo redirige cuando sabe que no hay sesión.
 - **Una sesión caducada se detecta en las peticiones que pasan por TanStack Query.** Ante `SESSION_REQUIRED`, el cliente
   de consultas vuelve a comprobar la sesión y el panel redirige.
+- **Cada usuario tiene su propia caché de consultas.** La crea el panel y se descarta al salir de él o al cambiar de
+  usuario, así que `useQuery` y `useMutation` solo funcionan dentro del panel.
 - **Solo se reintentan los fallos de red y los `5xx`.** Un `4xx` no cambia al repetirlo.
 - **El registro no dice si un correo ya existe.** El mensaje es genérico a propósito, para no revelar qué cuentas hay.
 - **En desarrollo, la API se usa a través del proxy de Vite,** de modo que el navegador solo ve un origen. En producción
