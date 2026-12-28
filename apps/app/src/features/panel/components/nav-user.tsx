@@ -10,7 +10,6 @@ import {
   DropdownMenuTrigger,
 } from "@autana/ui/components/dropdown-menu"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@autana/ui/components/sidebar"
-import { useQueryClient } from "@tanstack/react-query"
 import { EllipsisVerticalIcon, CircleUserRoundIcon, LogOutIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
@@ -28,7 +27,6 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
   const [signOutError, setSignOutError] = useState<string | null>(null)
 
   const initials = user.name
@@ -48,8 +46,6 @@ export function NavUser({
       return
     }
     await navigate("/auth/sign-in")
-    // Quien entre después en la misma pestaña no debe ver datos de este usuario.
-    queryClient.clear()
   }
 
   return (

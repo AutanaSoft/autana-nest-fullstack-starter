@@ -16,8 +16,7 @@ La plantilla usa el tema neutro de shadcn/ui, sin marca. Un proyecto aplica la s
 Elige el color por su significado y usa siempre su variable:
 
 - `primary`: la acción principal.
-- `muted-foreground`: texto secundario, como descripciones y notas. No lo pongas sobre un fondo `muted`: en el tema
-  claro no alcanza el contraste mínimo.
+- `muted-foreground`: texto secundario, como descripciones y notas.
 - `destructive`: errores y acciones que borran o no se pueden deshacer.
 
 No hay colores de éxito ni de advertencia: un estado correcto se muestra en neutro (`outline`). El color nunca informa
