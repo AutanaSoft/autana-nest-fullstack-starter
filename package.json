@@ -43,7 +43,7 @@
     "db:reset": "npm run db:reset -w @autana/database"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
