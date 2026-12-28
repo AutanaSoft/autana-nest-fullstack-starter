@@ -84,7 +84,8 @@ detalles están en la [guía de configuración](./docs/guias/configuracion.md).
 - [Comandos](./docs/guias/comandos.md): scripts del monorepo y comprobaciones previas al envío de cambios.
 - [Sustituir las páginas de ejemplo](./docs/guias/sustituir-paginas-de-ejemplo.md)
 - API: [arquitectura](./apps/api/ARCHITECTURE.md) y [reglas y guías](./apps/api/AGENTS.md).
-- Frontend: [arquitectura](./apps/app/ARCHITECTURE.md) y [reglas y guías](./apps/app/AGENTS.md).
+- Frontend: [arquitectura](./apps/app/ARCHITECTURE.md), [diseño](./apps/app/DESIGN.md) y
+  [reglas y guías](./apps/app/AGENTS.md).
 - [Requisitos del producto (PRD)](./docs/prd/README.md): cómo documentar un producto, con un ejemplo.
 - [Planes de implementación](./docs/plans/README.md): cómo planificar un cambio, con un ejemplo.
 

@@ -21,7 +21,6 @@ import type { CreateProductInput } from "@autana/contracts/products"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useId } from "react"
 import { useForm } from "react-hook-form"
-import { Alert, AlertDescription } from "@autana/ui/components/alert"
 import { Button } from "@autana/ui/components/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@autana/ui/components/field"
 import { Input } from "@autana/ui/components/input"
@@ -77,11 +76,7 @@ export function CreateProductForm({ onSubmit }: CreateProductFormProps) {
           />
           <FieldError id={`${descriptionId}-error`}>{errors.description?.message}</FieldError>
         </Field>
-        {errors.root?.server?.message && (
-          <Alert variant="destructive">
-            <AlertDescription>{errors.root.server.message}</AlertDescription>
-          </Alert>
-        )}
+        <FieldError>{errors.root?.server?.message}</FieldError>
         <Button type="submit" disabled={isSubmitting}>
           Guardar producto
         </Button>

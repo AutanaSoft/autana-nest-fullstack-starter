@@ -7,14 +7,10 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 
 ## Interfaz
 
-- Antes de construir un componente, comprueba si existe en shadcn/ui. Usa la habilidad `shadcn`.
-- Los componentes base se instalan en `packages/ui`; los propios se quedan en esta aplicación.
-- Usa las variables de color y tipografía de `packages/ui`. No definas valores propios.
-- `className` aporta distribución y espaciado. El aspecto se cambia con las variantes del componente.
-- No uses `--overwrite` con el CLI de shadcn sin autorización: revisa antes la diferencia con `--diff`.
-- Toda página con datos muestra los estados de carga, error y vacío. Un error no se presenta como un resultado vacío.
-- Cada campo de un formulario se asocia con su etiqueta y su mensaje de error.
-- Los textos visibles se escriben en español, directamente en el componente.
+- Antes de crear o cambiar interfaz, lee [`DESIGN.md`](./DESIGN.md).
+- Usa la habilidad `shadcn`. Los componentes base se instalan en `packages/ui`; los propios se quedan en esta
+  aplicación.
+- No uses `--overwrite` con su CLI sin autorización: revisa antes la diferencia con `--diff`.
 
 ## Código
 

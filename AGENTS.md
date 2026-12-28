@@ -8,7 +8,8 @@ una petición explícita del usuario prevalece sobre ellas.
 Lee solo lo que afecte a la tarea:
 
 - `apps/api`: `apps/api/AGENTS.md`, y `apps/api/ARCHITECTURE.md` si creas archivos o cambias su estructura.
-- `apps/app`: `apps/app/AGENTS.md`, y `apps/app/ARCHITECTURE.md` si creas archivos o cambias su estructura.
+- `apps/app`: `apps/app/AGENTS.md`, `apps/app/ARCHITECTURE.md` si creas archivos o cambias su estructura, y
+  `apps/app/DESIGN.md` si cambias la interfaz.
 - Un paquete, o varias piezas a la vez: `docs/arquitectura.md`.
 - Instalación, variables y comandos: `docs/guias/`.
 

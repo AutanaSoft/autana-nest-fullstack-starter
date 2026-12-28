@@ -13,4 +13,5 @@ Sigue la [guía de configuración](../../docs/guias/configuracion.md). Después,
 ## Documentación
 
 - [Arquitectura](./ARCHITECTURE.md): piezas, límites y comportamientos que no son evidentes.
+- [Diseño](./DESIGN.md): composición, color, piezas y estados de una pantalla.
 - [Reglas de trabajo](./AGENTS.md): convenciones de interfaz, código y pruebas.
