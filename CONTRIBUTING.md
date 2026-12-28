@@ -4,9 +4,9 @@ Gracias por tu interés en mejorar este proyecto.
 
 ## Primeros pasos
 
-Los requisitos, la configuración de variables de entorno y los comandos están en
-[`docs/guias/general/`](./docs/guias/general/). La arquitectura está en
-[`docs/arquitectura/`](./docs/arquitectura/README.md).
+Los requisitos, la configuración de variables de entorno y los comandos están en [`docs/guias/`](./docs/guias/). Antes
+de cambiar código, lee la [arquitectura](./docs/arquitectura.md) y el `AGENTS.md` y el `ARCHITECTURE.md` de la
+aplicación que vayas a modificar.
 
 ## Flujo de trabajo
 

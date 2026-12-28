@@ -9,27 +9,45 @@ Si una regla de este archivo entra en conflicto con una habilidad instalada, pre
 - Responde en el idioma que use el desarrollador y mantén un tono neutral, profesional y técnico.
 - Usa el inglés para los identificadores nuevos del código, incluidos los nombres de variables, funciones y clases.
 
+## Antes de tocar una aplicación
+
+Cada aplicación tiene sus propias reglas, que se suman a estas. Léelas antes de modificar su código:
+
+- `apps/api`: `apps/api/AGENTS.md`, y `apps/api/ARCHITECTURE.md` si cambias su estructura.
+- `apps/app`: `apps/app/AGENTS.md`, y `apps/app/ARCHITECTURE.md` si cambias su estructura.
+
+Si el cambio afecta a varias piezas o a un paquete, lee también `docs/arquitectura.md`.
+
 ## Documentación del proyecto
 
-- Comienza por `README.md` para consultar la descripción general del proyecto. Los comandos de instalación,
-  configuración, ejecución y pruebas están en `docs/guias/general/`, a donde enlaza el README. Si falta información o
-  contradice la configuración actual, consulta los archivos pertinentes del proyecto e informa de la discrepancia.
+- Comienza por `README.md` para consultar la descripción general del proyecto. Los comandos y la configuración están en
+  `docs/guias/`. Si falta información o contradice la configuración actual, consulta los archivos pertinentes del
+  proyecto e informa de la discrepancia.
 - Lee únicamente la documentación pertinente para la tarea actual; no leas todo el contenido de `docs/` de forma
   predeterminada.
-- Guarda los documentos de arquitectura en `docs/arquitectura/`, los de requisitos del producto (PRD) en `docs/prd/`,
-  los planes de implementación en `docs/plans/` y las guías prácticas con ejemplos de código en `docs/guias/`.
 
-### Arquitectura (arc42)
+### Qué se documenta
 
-- La documentación de arquitectura sigue la plantilla [arc42](https://docs.arc42.org/home/), con una sección por archivo
-  numerada como en arc42 (por ejemplo, `08-conceptos-transversales.md`). Empieza por `docs/arquitectura/README.md`, que
-  indica qué secciones existen.
-- Actualiza la sección existente que corresponda al contenido. No dupliques información entre secciones: enlaza a ella.
-- Crea una sección nueva solo cuando haya contenido real que documentar. No crees secciones vacías ni con texto de
-  relleno; los huecos en la numeración son intencionados. Al crearla, añádela al índice.
-- Mantén el contenido de arquitectura (qué es y por qué) separado de las guías prácticas (cómo se hace). Los ejemplos de
-  código van en `docs/guias/`, dentro de `backend/` o `frontend/`, y las secciones de arquitectura los enlazan. Las
-  guías que no pertenecen a una sola parte, como los comandos y la configuración, van en `docs/guias/general/`.
+Documenta algo solo si cumple las tres condiciones:
+
+1. No se descubre leyendo el código o la configuración.
+2. Ignorarlo provocaría un error o una mala decisión.
+3. Seguirá siendo cierto aunque cambie la implementación.
+
+No documentes versiones, dependencias, valores de configuración, listas de archivos ni el comportamiento que ya
+comprueban las pruebas. El porqué de un detalle va en un comentario junto al código, y el de una decisión menor, en el
+commit.
+
+### Dónde se documenta
+
+- Lo que afecta a una sola aplicación, en ella: `ARCHITECTURE.md`, `AGENTS.md` y `docs/guias/`.
+- Lo que afecta a varias, en `docs/arquitectura.md` y `docs/guias/`.
+- Las decisiones costosas de revertir, en `docs/decisiones.md`, con un máximo de cinco líneas cada una.
+- Los requisitos del producto (PRD), en `docs/prd/`, y los planes de implementación, en `docs/plans/`. Un plan se
+  elimina al terminarlo.
+- Cada dato vive en un solo lugar; los demás lo enlazan.
+- Máximos: dos páginas por documento de arquitectura y una por `AGENTS.md` de aplicación. Si no cabe, elimina lo menos
+  útil en lugar de ampliar el límite.
 
 ## Formato y calidad del código
 
@@ -63,27 +81,6 @@ Si una regla de este archivo entra en conflicto con una habilidad instalada, pre
   introducir implementaciones propias que los dupliquen.
 - Introduce complejidad únicamente cuando un requisito concreto o una restricción demostrada la justifique. Explica la
   decisión y sus implicaciones cuando el motivo no resulte evidente en el código.
-
-## Backend (NestJS)
-
-- La versión de NestJS del proyecto es más reciente que el conocimiento de un modelo. Antes de suponer una API, consulta
-  la documentación oficial: <https://docs.nestjs.com/llms.txt> indexa una página en markdown por capítulo.
-- Las habilidades oficiales de Nest (`nestjs`, `nestjs-feature`, `nestjs-auth`, `nestjs-data`, `nestjs-production` y
-  `nestjs-testing`) están en `.agents/skills/`. Se actualizan con `npx @nestjs/skills add --agent all`, ejecutado desde
-  la raíz del repositorio.
-- Antes de añadir una librería o escribir una implementación propia, comprueba si Nest tiene un paquete oficial:
-  `@nestjs/drizzle`, `@nestjs/swagger`, `@nestjs/config`, `@nestjs/throttler`, `@nestjs/authentication`,
-  `@nestjs/authorization`, `@nestjs/schedule`, `@nestjs/bullmq` y otros. El índice de la documentación los lista todos.
-- La validación y la serialización usan Standard Schema con Zod: `StandardSchemaValidationPipe` con `@Body({ schema })`,
-  `@Param` y `@Query`, y `StandardSchemaSerializerInterceptor` con `@SerializeOptions({ schema })`. No uses
-  `class-validator` ni clases DTO.
-- Los paquetes de Nest son solo ESM y el proyecto también: los imports relativos terminan en `.js`, `__dirname` no
-  existe (usa `import.meta.dirname`) y las pruebas usan Vitest, por lo que los dobles se crean con `vi.fn()` y no con
-  `jest.fn()`.
-- Cubre el comportamiento que cambias con pruebas enfocadas, salvo que se indique otra forma de probar, en lugar de
-  añadir suites e2e amplias.
-- NestJS Observe recibe la telemetría de producción solo si se registra `ObserveModule` (`npx @nestjs/observe link`). Si
-  está activo, usa sus datos de errores, trazas y regresiones cuando la tarea dependa del comportamiento en producción.
 
 ## Commits y publicación de cambios
 

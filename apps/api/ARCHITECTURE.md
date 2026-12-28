@@ -50,9 +50,12 @@ arranquen la misma configuración que producción.
 ## Lo que no es evidente
 
 - **La IP del cliente depende del proxy.** Configurar mal `TRUST_PROXY` o `CLIENT_IP_HEADER` permite falsificarla o hace
-  que todos los usuarios compartan el mismo límite. Las condiciones están en `.env.example`.
+  que todos los usuarios compartan el mismo límite. Las condiciones están en la
+  [guía de configuración](../../docs/guias/configuracion.md#producción).
 - **Hay protecciones que solo se activan con `NODE_ENV=production`,** entre ellas el límite de peticiones, la CSP y las
   cookies `Secure`. La documentación de la API solo se publica con `NODE_ENV=development`.
+- **La protección CSRF deja pasar las peticiones sin `Origin` ni `Sec-Fetch-Site`,** porque asume que no vienen de un
+  navegador.
 - **Las reglas del nombre y el correo se aplican en hooks de base de datos,** no en una ruta, porque Better Auth permite
   crear y modificar usuarios por varias.
 - **No hay forma de crear el primer administrador.** El rol se asigna con SQL directo.

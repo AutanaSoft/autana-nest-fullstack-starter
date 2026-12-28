@@ -9,8 +9,11 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 
 - La versión de NestJS es más reciente que el conocimiento de un modelo. Antes de suponer una API, consulta
   <https://docs.nestjs.com/llms.txt>, que indexa una página en markdown por capítulo.
-- Usa las habilidades `nestjs*` de `.agents/skills/` que correspondan a la tarea.
+- Usa las habilidades `nestjs*` de `.agents/skills/` que correspondan a la tarea. Se actualizan desde la raíz con
+  `npx @nestjs/skills add --agent all`.
 - Antes de añadir una librería o escribir una implementación propia, comprueba si Nest tiene un paquete oficial.
+- Si `ObserveModule` está registrado, usa los datos de NestJS Observe cuando la tarea dependa del comportamiento en
+  producción.
 
 ## Código
 
@@ -29,6 +32,7 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 
 ## Pruebas
 
+- Cubre el comportamiento que cambias con pruebas enfocadas, no con suites amplias.
 - Usa Vitest: los dobles se crean con `vi.fn()`, no con `jest.fn()`.
 - Unitarias: `<archivo>.spec.ts`, junto al código. Cubren reglas y casos límite sin base de datos.
 - Integración: `test/<módulo>/<nombre>.e2e-spec.ts`. Usan la aplicación y PostgreSQL reales, y prueban ahí las
@@ -42,8 +46,8 @@ Desde la raíz: `npm run check` y `npm test`. Para iterar sin PostgreSQL: `npm r
 
 ## Guías
 
-- [Definir una ruta](../../docs/guias/backend/nueva-ruta.md)
-- [Definir una configuración](../../docs/guias/backend/nueva-configuracion.md)
-- [Dividir un servicio](../../docs/guias/backend/nuevo-servicio.md)
-- [Escribir una prueba](../../docs/guias/backend/nueva-prueba.md)
-- [Regenerar el esquema de Better Auth](../../docs/guias/backend/esquema-better-auth.md)
+- [Definir una ruta](./docs/guias/nueva-ruta.md)
+- [Definir una configuración](./docs/guias/nueva-configuracion.md)
+- [Dividir un servicio](./docs/guias/nuevo-servicio.md)
+- [Escribir una prueba](./docs/guias/nueva-prueba.md)
+- [Regenerar el esquema de Better Auth](./docs/guias/esquema-better-auth.md)

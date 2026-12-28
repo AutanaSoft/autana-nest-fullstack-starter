@@ -41,6 +41,6 @@ Desde la raíz: `npm run check` y `npm test`. Solo esta aplicación: `npm test -
 
 ## Guías
 
-- [Crear una funcionalidad](../../docs/guias/frontend/nueva-funcionalidad/README.md)
-- [Añadir componentes de shadcn/ui](../../docs/guias/frontend/componentes-shadcn.md)
-- [Sustituir las páginas de ejemplo](../../docs/guias/general/sustituir-paginas-de-ejemplo.md)
+- [Crear una funcionalidad](./docs/guias/nueva-funcionalidad/README.md)
+- [Añadir componentes de shadcn/ui](./docs/guias/componentes-shadcn.md)
+- [Sustituir las páginas de ejemplo](../../docs/guias/sustituir-paginas-de-ejemplo.md)

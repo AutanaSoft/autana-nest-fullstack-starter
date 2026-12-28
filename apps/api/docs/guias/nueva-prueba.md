@@ -1,7 +1,7 @@
 # Escribir una prueba en el backend
 
-Ejemplos genéricos con `<name>` y `<resource>`, que aplican
-[Pruebas](../../arquitectura/08-conceptos-transversales.md#pruebas).
+Ejemplos genéricos con `<name>` y `<resource>`. Los casos límite de una regla se prueban en unitarias; las de
+integración comprueban que las piezas están conectadas y que las consultas funcionan.
 
 ## Prueba unitaria
 
@@ -166,6 +166,15 @@ it("añade una CSP que no permite cargar nada", async () => {
 ```
 
 Para provocar un error que la API no produce, pasa un controlador de prueba a `createTestApp({ controllers })`.
+
+## Limitaciones
+
+- Los guards globales no se pueden sustituir con `overrideGuard` ni `overrideProvider`. Prueba el límite de peticiones
+  con `NODE_ENV=production` y la sesión con `signUp`.
+- Los archivos se ejecutan en paralelo contra la misma base. El prefijo de correo de un archivo no debe empezar por el
+  de otro. Una prueba que cuenta todas las filas de una tabla necesita su propia base.
+- Better Auth desactiva su comprobación de origen bajo Vitest: `403 INVALID_ORIGIN` solo se puede comprobar a mano.
+- Si el código depende del tiempo, inyecta el reloj o la espera en lugar de dormir la prueba.
 
 ## Ejecutarlas
 

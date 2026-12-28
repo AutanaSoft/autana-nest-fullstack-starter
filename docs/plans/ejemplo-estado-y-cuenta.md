@@ -69,10 +69,10 @@ Marca cada tarea al completarla. Una fase se da por cerrada cuando cumple sus cr
 ### Fase 3. Frontend
 
 La interfaz se construye con componentes de shadcn/ui del paquete `@autana/ui`, siguiendo la habilidad `shadcn` y la
-guía [componentes-shadcn](../guias/frontend/componentes-shadcn.md). Ya están instalados, entre otros, `card`, `badge`,
-`alert`, `skeleton`, `field`, `input`, `button`, `separator` y `sonner`. Si hace falta otro (por ejemplo, `progress`
-para el uso de memoria y disco), se añade con la CLI de shadcn, no se escribe a mano. No se crean componentes propios
-que dupliquen uno de shadcn.
+guía [componentes-shadcn](../../apps/app/docs/guias/componentes-shadcn.md). Ya están instalados, entre otros, `card`,
+`badge`, `alert`, `skeleton`, `field`, `input`, `button`, `separator` y `sonner`. Si hace falta otro (por ejemplo,
+`progress` para el uso de memoria y disco), se añade con la CLI de shadcn, no se escribe a mano. No se crean componentes
+propios que dupliquen uno de shadcn.
 
 - [x] 3.1 Borrar `apps/app/src/features/tasks/` y `apps/app/src/features/profile/`.
 - [x] 3.2 Crear `features/status/`: `api/fetch-health.ts`, `hooks/use-health-query.ts`, `pages/status-page.tsx` y

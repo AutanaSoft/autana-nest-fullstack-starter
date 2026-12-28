@@ -1,7 +1,5 @@
 # Arquitectura
 
-> Borrador para comparar con [`docs/arquitectura/`](./arquitectura/README.md), que sigue siendo la referencia vigente.
-
 Este documento es el mapa del proyecto: qué piezas hay y qué afecta a más de una. Lo propio de una sola aplicación está
 en su `ARCHITECTURE.md`. No repite versiones, valores de configuración ni listas de archivos, que se consultan en su
 origen.
@@ -57,11 +55,13 @@ del [frontend](../apps/app/ARCHITECTURE.md).
 | No se verifica el correo ni se recupera la contraseña. | Antes de abrir el registro a usuarios.     |
 | No hay pruebas de extremo a extremo.                   | Al definir el despliegue.                  |
 
+Al definir el despliegue, prueba el inicio de sesión con los dominios reales: ninguna prueba automática lo cubre.
+
 ## Dónde está lo demás
 
-- **Instalación, variables y comandos:** [guías generales](./guias/general/configuracion.md).
+- **Instalación, variables y comandos:** [configuración](./guias/configuracion.md) y [comandos](./guias/comandos.md).
 - **Reglas y guías de cada aplicación:** `AGENTS.md` de la [API](../apps/api/AGENTS.md) y del
   [frontend](../apps/app/AGENTS.md).
-- **Por qué se eligió cada opción:** [decisiones](./arquitectura/09-decisiones.md).
+- **Por qué se eligió cada opción:** [decisiones](./decisiones.md).
 - **Versiones:** el `package.json` de cada workspace.
 - **Rutas de la API:** `/v1/docs`, en desarrollo.

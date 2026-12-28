@@ -16,7 +16,7 @@
 2. Copia el `.env.example` de cada workspace a `.env` en el mismo directorio y ajusta los valores. Los `.env` no se
    versionan.
 
-   Variables de [`apps/api/.env`](../../../apps/api/.env.example):
+   Variables de [`apps/api/.env`](../../apps/api/.env.example):
 
    - `PORT`: puerto de la API (3000 por defecto).
    - `DATABASE_URL`: conexión a PostgreSQL, por ejemplo `postgres://usuario:clave@localhost:5432/autana_dev`.
@@ -28,11 +28,11 @@
    - `CLIENT_IP_HEADER`: cabecera de la que se toma la IP del cliente para el límite de peticiones de Nest y el de
      intentos de acceso de Better Auth, por ejemplo `CF-Connecting-IP` detrás de Cloudflare (opcional).
 
-   Variable de [`packages/database/.env`](../../../packages/database/.env.example), que usan los comandos `db:*`:
+   Variable de [`packages/database/.env`](../../packages/database/.env.example), que usan los comandos `db:*`:
 
    - `DATABASE_URL`: la misma conexión que en `apps/api/.env`.
 
-   Variables de [`apps/app/.env`](../../../apps/app/.env.example):
+   Variables de [`apps/app/.env`](../../apps/app/.env.example):
 
    - `API_PROXY_TARGET`: destino del proxy de Vite en desarrollo (opcional, `http://localhost:3000` por defecto). Debe
      coincidir con el origen de la API.
@@ -62,5 +62,27 @@
 
 ## Base de pruebas
 
-`npm test` y `npm run test:e2e -w api` crean y migran `<base>_test` en el mismo servidor; no hace falta crearla. Los
-nombres de las bases se explican en [Datos](../../arquitectura/08-conceptos-transversales.md#datos).
+`npm test` y `npm run test:e2e -w api` crean y migran `<base>_test` en el mismo servidor; no hace falta crearla.
+`DATABASE_URL` debe apuntar siempre a la base de desarrollo, nunca a la de pruebas.
+
+## Producción
+
+No hay archivos `.env`: el despliegue define las variables, incluida `NODE_ENV=production`.
+
+**Mismo origen.** Un proxy inverso sirve el frontend y reenvía `/v1` a la API. No hace falta `VITE_API_URL`.
+
+**Dominios distintos del mismo sitio,** por ejemplo `app.example.com` y `api.example.com`:
+
+- `VITE_API_URL` y `BETTER_AUTH_URL`: el origen de la API.
+- `WEB_ORIGIN`: el origen del frontend.
+- Ambos deben usar `https`.
+
+Dos sitios sin relación, como `miapp.com` y `miapi.com`, no están soportados: el navegador no envía la cookie de sesión.
+
+**IP del cliente.** Los límites de peticiones dependen de ella:
+
+- `TRUST_PROXY=true` usa la última entrada de `X-Forwarded-For`. Sin un proxy que la añada, cualquiera puede
+  falsificarla. Con varios proxies encadenados, la última entrada es la de un proxy y todos los usuarios comparten el
+  límite de la API.
+- `CLIENT_IP_HEADER` sirve para esos casos, por ejemplo detrás de Cloudflare. Solo es fiable si el proxy sobrescribe
+  siempre la cabecera y el servidor no acepta tráfico que no pase por él.

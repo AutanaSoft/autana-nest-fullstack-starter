@@ -34,5 +34,5 @@ datos y el frontend funcionan juntos, sin cargar con funcionalidades de negocio 
 
 ## Fuera de este documento
 
-El diseño técnico se describe en la [arquitectura](../arquitectura/README.md) y los pasos, en el
+El diseño técnico se describe en la [arquitectura](../arquitectura.md) y los pasos, en el
 [plan de ejemplo](../plans/ejemplo-estado-y-cuenta.md).
