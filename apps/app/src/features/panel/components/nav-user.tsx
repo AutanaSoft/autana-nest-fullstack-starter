@@ -1,3 +1,4 @@
+import { Alert, AlertDescription } from "@autana/ui/components/alert"
 import { Avatar, AvatarFallback, AvatarImage } from "@autana/ui/components/avatar"
 import {
   DropdownMenu,
@@ -9,10 +10,12 @@ import {
   DropdownMenuTrigger,
 } from "@autana/ui/components/dropdown-menu"
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@autana/ui/components/sidebar"
+import { useQueryClient } from "@tanstack/react-query"
+import { EllipsisVerticalIcon, CircleUserRoundIcon, LogOutIcon } from "lucide-react"
+import { useState } from "react"
 import { Link, useNavigate } from "react-router"
 
-import { authClient } from "@/lib/auth-client"
-import { EllipsisVerticalIcon, CircleUserRoundIcon, LogOutIcon } from "lucide-react"
+import { signOut } from "../api/sign-out"
 
 export function NavUser({
   user,
@@ -25,6 +28,8 @@ export function NavUser({
 }) {
   const { isMobile } = useSidebar()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const [signOutError, setSignOutError] = useState<string | null>(null)
 
   const initials = user.name
     .split(" ")
@@ -34,13 +39,27 @@ export function NavUser({
     .toUpperCase()
 
   async function handleSignOut() {
-    await authClient.signOut()
+    setSignOutError(null)
+    try {
+      await signOut()
+    } catch (error) {
+      // Con la sesión abierta, la pantalla de acceso devolvería al usuario al panel sin explicación.
+      setSignOutError(error instanceof Error ? error.message : "No se pudo cerrar la sesión. Inténtalo de nuevo.")
+      return
+    }
     await navigate("/auth/sign-in")
+    // Quien entre después en la misma pestaña no debe ver datos de este usuario.
+    queryClient.clear()
   }
 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
+        {signOutError && (
+          <Alert variant="destructive" className="mb-2">
+            <AlertDescription>{signOutError}</AlertDescription>
+          </Alert>
+        )}
         <DropdownMenu>
           <DropdownMenuTrigger render={<SidebarMenuButton size="lg" className="aria-expanded:bg-muted" />}>
             <Avatar className="size-8 rounded-lg grayscale">
