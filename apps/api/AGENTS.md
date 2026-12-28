@@ -27,8 +27,7 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 ## Nombres
 
 - Archivos: `<name>.<tipo>.ts` en kebab-case, por ejemplo `products.controller.ts`.
-- Dentro de un módulo, el módulo y el controlador van en la raíz, y el resto, en una carpeta por tipo (`services/`,
-  `guards/`). Crea la carpeta con su primera pieza.
+- Ubicación: sigue la [estructura de un módulo](./ARCHITECTURE.md#estructura-de-un-módulo).
 
 ## Pruebas
 

@@ -1,8 +1,8 @@
 # Arquitectura
 
 Este documento es el mapa del proyecto: qué piezas hay y qué afecta a más de una. Lo propio de una sola aplicación está
-en su `ARCHITECTURE.md`. No repite versiones, valores de configuración ni listas de archivos, que se consultan en su
-origen.
+en su `ARCHITECTURE.md`. No repite versiones, valores de configuración ni un inventario de archivos, que se consultan en
+su origen.
 
 Máximo: dos páginas. Un dato solo entra si no se deduce del código, si ignorarlo causaría un error y si seguirá siendo
 cierto cuando cambie la implementación.
@@ -25,6 +25,22 @@ Navegador ──► apps/app (React) ──HTTP──► apps/api (NestJS) ─�
 | `packages/ui`        | Componentes base de shadcn/ui, sin conocimiento del dominio.          |
 
 Dentro de cada aplicación, el código se agrupa por funcionalidad: `apps/api/src/modules/` y `apps/app/src/features/`.
+
+## Dónde va cada cosa
+
+| Voy a crear…                               | Va en                                    |
+| ------------------------------------------ | ---------------------------------------- |
+| Un esquema de petición o respuesta         | `packages/contracts/src/<name>.ts`       |
+| Una tabla                                  | `packages/database/src/schema/<name>.ts` |
+| Una funcionalidad de la API                | `apps/api/src/modules/<name>/`           |
+| Una pantalla o funcionalidad del frontend  | `apps/app/src/features/<name>/`          |
+| Una pieza que usan dos módulos de la API   | `apps/api/src/common/<tipo>/`            |
+| Un componente que usan dos funcionalidades | `apps/app/src/components/`               |
+| Un componente base de shadcn/ui            | `packages/ui`, con su CLI                |
+| Una variable de entorno de la API          | `apps/api/src/config/<name>.config.ts`   |
+
+La estructura interna de un [módulo](../apps/api/ARCHITECTURE.md#estructura-de-un-módulo) y de una
+[funcionalidad](../apps/app/ARCHITECTURE.md#estructura-de-una-funcionalidad) está en cada aplicación.
 
 ## Límites
 

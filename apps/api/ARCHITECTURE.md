@@ -3,7 +3,7 @@
 Qué piezas tiene la API, qué límites no se cruzan y qué no resulta evidente al leer el código. Lo que comparte con el
 frontend está en la [arquitectura general](../../docs/arquitectura.md).
 
-Máximo: dos páginas. No incluye versiones, valores de configuración ni listas de archivos.
+Máximo: dos páginas. No incluye versiones, valores de configuración ni un inventario de archivos.
 
 ## Mapa
 
@@ -17,6 +17,23 @@ Máximo: dos páginas. No incluye versiones, valores de configuración ni listas
 
 `app.module.ts` y `app.setup.ts` ensamblan la aplicación. El segundo está separado de `main.ts` para que las pruebas
 arranquen la misma configuración que producción.
+
+## Estructura de un módulo
+
+```text
+src/modules/<name>/
+├── <name>.module.ts        declara las piezas y registra los middlewares del módulo
+├── <name>.controller.ts    rutas HTTP
+├── services/               reglas y consultas, un servicio por concepto
+├── repositories/           solo consultas complejas o que reutilizan varios servicios
+├── mappers/                adaptan una fila de la base al tipo del contrato
+└── <tipo>/                 piezas de Nest propias: guards/, pipes/, decorators/, hooks/, indicators/…
+```
+
+- En la raíz solo van el módulo y el controlador. La excepción es `auth/auth.ts`, que configura Better Auth.
+- Una carpeta se crea con su primer archivo. Un módulo sin servicios no lleva `services/`.
+- `src/common/` usa los mismos nombres de carpeta. Una pieza sube allí cuando la necesita un segundo módulo.
+- Una prueba unitaria va junto a su archivo, y las de integración, en `test/<name>/`.
 
 ## Límites
 

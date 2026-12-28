@@ -34,9 +34,9 @@ Documenta algo solo si cumple las tres condiciones:
 2. Ignorarlo provocaría un error o una mala decisión.
 3. Seguirá siendo cierto aunque cambie la implementación.
 
-No documentes versiones, dependencias, valores de configuración, listas de archivos ni el comportamiento que ya
-comprueban las pruebas. El porqué de un detalle va en un comentario junto al código, y el de una decisión menor, en el
-commit.
+No documentes versiones, dependencias, valores de configuración, un inventario de los archivos que existen ni el
+comportamiento que ya comprueban las pruebas. El porqué de un detalle va en un comentario junto al código, y el de una
+decisión menor, en el commit. Sí se documenta la convención de carpetas: dónde va lo próximo que se cree.
 
 ### Dónde se documenta
 

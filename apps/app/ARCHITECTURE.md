@@ -3,12 +3,12 @@
 Qué piezas tiene el frontend, qué límites no se cruzan y qué no resulta evidente al leer el código. Lo que comparte con
 la API está en la [arquitectura general](../../docs/arquitectura.md).
 
-Máximo: dos páginas. No incluye versiones, valores de configuración ni listas de archivos.
+Máximo: dos páginas. No incluye versiones, valores de configuración ni un inventario de archivos.
 
 ## Mapa
 
 ```text
-app/  ──►  features/  ──►  compartido (components/, lib/ y paquetes del monorepo)
+app/  ──►  features/  ──►  compartido (components/, hooks/, lib/ y paquetes del monorepo)
 ```
 
 | Carpeta           | Responsabilidad                                                          |
@@ -21,10 +21,28 @@ app/  ──►  features/  ──►  compartido (components/, lib/ y paquetes 
 `features/panel` no es una funcionalidad de negocio: es el contenedor de las pantallas privadas, con la guarda de
 sesión, la barra lateral y la cabecera.
 
+## Estructura de una funcionalidad
+
+```text
+src/features/<name>/
+├── routes.tsx      ruta, título y carga diferida
+├── pages/          conectan la ruta con los datos y componen la pantalla
+├── layouts/        solo si la funcionalidad no usa el del panel
+├── components/     piezas de interfaz, en subcarpetas cuando hagan falta: forms/, dialogs/, lists/…
+├── hooks/          consultas, mutaciones y filtros de la URL
+├── api/            una petición por archivo, sin React
+└── schemas/        validación de los formularios
+```
+
+- Una carpeta se crea con su primer archivo.
+- Los componentes compartidos van directamente en `src/components/`, sin subcarpeta `common/`.
+- Un hook compartido va en `src/hooks/`, que se crea con el primero.
+- Cada prueba va junto a su archivo. `src/test/` solo contiene utilidades para las pruebas.
+
 ## Límites
 
 - Las dependencias van en un solo sentido, el del mapa. Lo compartido no importa de las funcionalidades.
-- Una funcionalidad no importa de otra. Lo que comparten sube a `components/` o `lib/`.
+- Una funcionalidad no importa de otra. Lo que comparten sube a `components/`, `hooks/` o `lib/`.
 - Solo `app/router.tsx` conoce todas las funcionalidades: monta las privadas dentro del panel.
 - Los componentes no hacen peticiones: llaman a un hook o a una función de `api/`.
 - Las funciones de `api/` no usan hooks de React ni la librería de consultas. Validan con el contrato las respuestas de

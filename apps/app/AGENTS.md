@@ -26,6 +26,7 @@ Máximo: una página. No repitas aquí lo que ya comprueban Prettier, Oxlint o T
 ## Nombres
 
 - Todos los archivos van en kebab-case: `product-form.tsx`, `products-page.tsx`.
+- Ubicación: sigue la [estructura de una funcionalidad](./ARCHITECTURE.md#estructura-de-una-funcionalidad).
 - Hooks: `use-<name>-query.ts` y `use-<name>-mutation.ts`. Peticiones: el nombre de la operación, `fetch-products.ts`.
 
 ## Pruebas
