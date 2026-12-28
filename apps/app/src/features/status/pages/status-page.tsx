@@ -1,10 +1,10 @@
 import { Alert, AlertDescription } from "@autana/ui/components/alert"
-import { Badge } from "@autana/ui/components/badge"
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@autana/ui/components/card"
 import { Skeleton } from "@autana/ui/components/skeleton"
 
 import { overallStatusLabels } from "../components/health-labels"
 import { IndicatorCard } from "../components/indicator-card"
+import { StatusIcon } from "../components/status-icon"
 import { useHealthQuery } from "../hooks/use-health-query"
 
 const timeFormat = new Intl.DateTimeFormat("es", { timeStyle: "medium" })
@@ -41,7 +41,7 @@ export function StatusPage() {
             <CardDescription>Estado de la API</CardDescription>
             <CardTitle className="text-2xl font-semibold">{overallStatusLabels[status]}</CardTitle>
             <CardAction>
-              <Badge variant={status === "ok" ? "outline" : "destructive"}>{status}</Badge>
+              <StatusIcon healthy={status === "ok"} />
             </CardAction>
             <CardDescription>
               Actualizado a las {timeFormat.format(health.dataUpdatedAt)}. Se actualiza cada 30 segundos.

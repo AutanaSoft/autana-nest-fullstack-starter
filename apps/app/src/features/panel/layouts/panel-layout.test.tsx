@@ -63,6 +63,7 @@ describe("PanelLayout", () => {
 
     expect(await screen.findByText("Contenido del panel")).toBeInTheDocument()
     expect(screen.getByText("ana@mail.com")).toBeInTheDocument()
+    expect(screen.getAllByRole("button", { name: "Mostrar u ocultar la barra lateral" })).not.toHaveLength(0)
     expect(router.state.location.pathname).toBe("/account")
   })
 
