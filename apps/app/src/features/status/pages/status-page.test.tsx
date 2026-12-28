@@ -36,7 +36,7 @@ describe("StatusPage", () => {
     }
   })
 
-  it("muestra el indicador caído y su mensaje cuando la API responde 503", async () => {
+  it("muestra el indicador caído, sin su mensaje técnico, cuando la API responde 503", async () => {
     server.use(
       http.get("*/v1/health", () =>
         HttpResponse.json(
@@ -56,7 +56,8 @@ describe("StatusPage", () => {
     expect(await screen.findByText("Con fallos")).toBeInTheDocument()
     const database = screen.getByRole("group", { name: "Base de datos" })
     expect(within(database).getByText("Caído")).toBeInTheDocument()
-    expect(within(database).getByText("connection refused")).toBeInTheDocument()
+    expect(within(database).getByText("Revisa los registros de la API.")).toBeInTheDocument()
+    expect(screen.queryByText("connection refused")).not.toBeInTheDocument()
   })
 
   it("muestra un error cuando no se puede consultar la API", async () => {

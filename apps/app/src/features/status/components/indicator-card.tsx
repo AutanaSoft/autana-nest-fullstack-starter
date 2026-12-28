@@ -1,8 +1,8 @@
 import type { HealthIndicator } from "@autana/contracts/health"
-import { Badge } from "@autana/ui/components/badge"
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@autana/ui/components/card"
 
 import { indicatorLabels, indicatorStatusLabels } from "./health-labels"
+import { StatusIcon } from "./status-icon"
 
 type IndicatorCardProps = {
   name: string
@@ -18,11 +18,12 @@ export function IndicatorCard({ name, indicator }: IndicatorCardProps) {
         <CardDescription>{label}</CardDescription>
         <CardTitle className="text-2xl font-semibold">{indicatorStatusLabels[indicator.status]}</CardTitle>
         <CardAction>
-          <Badge variant={indicator.status === "up" ? "outline" : "destructive"}>{indicator.status}</Badge>
+          <StatusIcon healthy={indicator.status === "up"} />
         </CardAction>
       </CardHeader>
-      <CardFooter className="flex-col items-start gap-1 text-sm text-muted-foreground">
-        {indicator.message && <p className="text-destructive">{indicator.message}</p>}
+      <CardFooter className="flex-1 flex-col items-start gap-1 text-sm text-muted-foreground">
+        {/* `message` es técnico y viene en inglés: la causa se consulta en los registros de la API. */}
+        {indicator.status === "down" && <p className="text-destructive">Revisa los registros de la API.</p>}
         {indicator.responseTime !== undefined && <p>Respuesta en {indicator.responseTime} ms</p>}
       </CardFooter>
     </Card>
