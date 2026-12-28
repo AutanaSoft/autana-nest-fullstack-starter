@@ -6,6 +6,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(deps)"
+    groups:
+      # Nest publica estos paquetes juntos y con la misma versión: por separado quedarían desalineados.
+      nest:
+        patterns:
+          - "@nestjs/common"
+          - "@nestjs/core"
+          - "@nestjs/platform-express"
+          - "@nestjs/testing"
     ignore:
       # TypeScript 6 es la versión que declaran `@nestjs/cli` (dependencia) y `@nestjs/schematics`, `@nestjs/swagger` y
       # `@thallesp/nestjs-better-auth` (peer). Un salto mayor se hace a mano, para todo el repositorio a la vez, cuando
