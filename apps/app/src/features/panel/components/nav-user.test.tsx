@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { SidebarProvider } from "@autana/ui/components/sidebar"
@@ -28,8 +29,14 @@ function renderNavUser(name = "Ana Ruiz") {
     ],
     { initialEntries: ["/account"] }
   )
-  render(<RouterProvider router={router} />)
-  return { router, user: userEvent.setup() }
+  const queryClient = new QueryClient()
+  queryClient.setQueryData(["products"], ["dato del usuario"])
+  render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  )
+  return { queryClient, router, user: userEvent.setup() }
 }
 
 describe("NavUser", () => {
@@ -58,7 +65,7 @@ describe("NavUser", () => {
     expect(await screen.findByRole("menuitem", { name: "Cuenta" })).toHaveAttribute("href", "/account")
   })
 
-  it("cerrar sesión llama a la API y lleva a la pantalla de acceso", async () => {
+  it("cerrar sesión llama a la API, lleva a la pantalla de acceso y vacía la caché", async () => {
     let signedOut = false
     server.use(
       http.post("*/v1/auth/sign-out", () => {
@@ -66,7 +73,7 @@ describe("NavUser", () => {
         return HttpResponse.json({ success: true })
       })
     )
-    const { router, user } = renderNavUser()
+    const { queryClient, router, user } = renderNavUser()
 
     await user.click(screen.getByRole("button", { name: /Ana Ruiz/ }))
     await user.click(await screen.findByRole("menuitem", { name: "Cerrar sesión" }))
@@ -74,5 +81,21 @@ describe("NavUser", () => {
     expect(await screen.findByText("Pantalla de acceso")).toBeInTheDocument()
     expect(signedOut).toBe(true)
     await waitFor(() => expect(router.state.location.pathname).toBe("/auth/sign-in"))
+    await waitFor(() => expect(queryClient.getQueryData(["products"])).toBeUndefined())
+  })
+
+  it.each([
+    ["la API responde con un error", () => HttpResponse.json({}, { status: 500 })],
+    ["falla la red", () => HttpResponse.error()],
+  ])("si %s al cerrar sesión, avisa y conserva la pantalla y la caché", async (_case, respond) => {
+    server.use(http.post("*/v1/auth/sign-out", respond))
+    const { queryClient, router, user } = renderNavUser()
+
+    await user.click(screen.getByRole("button", { name: /Ana Ruiz/ }))
+    await user.click(await screen.findByRole("menuitem", { name: "Cerrar sesión" }))
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo cerrar la sesión. Inténtalo de nuevo.")
+    expect(router.state.location.pathname).toBe("/account")
+    expect(queryClient.getQueryData(["products"])).toBeDefined()
   })
 })
