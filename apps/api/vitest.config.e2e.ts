@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
         exclude: ["src/**/*.spec.ts", "src/main.ts"],
         reportsDirectory: "../../.coverage/api/e2e",
         reporter: ["text-summary", "html"],
-        // Umbral común del proyecto (ver 09-decisiones.md).
+        // Umbral común: si cambia, cámbialo en todos los workspaces.
         thresholds: { statements: 80, branches: 75, functions: 80, lines: 80 },
       },
       // NODE_ENV=development publica la documentación de la API, que las pruebas comprueban.

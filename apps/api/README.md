@@ -1,8 +1,8 @@
 # API
 
 Backend de la aplicación, construido con NestJS 12. Expone las rutas bajo el prefijo `/v1`, con los contratos de
-`@autana/contracts`, la base de datos de `@autana/database` y la autenticación de Better Auth. Consulta la arquitectura
-en [`docs/arquitectura/`](../../docs/arquitectura/README.md).
+`@autana/contracts`, la base de datos de `@autana/database` y la autenticación de Better Auth. Consulta la
+[arquitectura](./ARCHITECTURE.md) y las [reglas de trabajo](./AGENTS.md).
 
 ## Estructura
 

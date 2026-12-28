@@ -1,8 +1,10 @@
 # Definir una configuración en el backend
 
-Ejemplo genérico de una configuración `<name>`, que aplica
-[Configuración y entornos](../../arquitectura/08-conceptos-transversales.md#configuración-y-entornos). Las
-implementaciones de referencia están en `apps/api/src/config/`.
+Cada dominio tiene su propia configuración, que se valida al arrancar. Este es un ejemplo genérico de una configuración
+`<name>`; las implementaciones de referencia están en `apps/api/src/config/`.
+
+Si varios dominios leen la misma variable, declárala en cada uno con la misma definición: la validación global se queda
+con la última.
 
 ## Archivo de configuración
 
@@ -42,7 +44,7 @@ export const <name>Config = registerAs("<name>", () => build<Name>Config(process
 
 Añade la configuración a la lista de `src/config/index.ts` y su esquema a `src/config/env.validation.ts`, en
 `envSchemas` y en `envSchema`. Documenta cada variable nueva en `apps/api/.env.example` y en
-[Configuración](../general/configuracion.md).
+[Configuración](../../../../docs/guias/configuracion.md).
 
 ```ts
 // src/config/index.ts

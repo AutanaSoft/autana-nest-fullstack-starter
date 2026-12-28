@@ -1,8 +1,7 @@
 # Crear una funcionalidad en el frontend
 
-Ejemplo de una funcionalidad completa, que aplica la estructura de
-[Vista de bloques de construcción](../../../arquitectura/05-vista-de-bloques.md#frontend) y las reglas de
-[Conceptos transversales](../../../arquitectura/08-conceptos-transversales.md#frontend).
+Ejemplo de una funcionalidad completa, que aplica los límites de la
+[arquitectura del frontend](../../../ARCHITECTURE.md#límites). Crea solo las carpetas que use.
 
 En los ejemplos, `productListSchema`, `productSchema`, `Product` y `CreateProductInput` provienen de
 `@autana/contracts/products`, y los componentes de interfaz, de `@autana/ui/components/<componente>`. Los ejemplos de

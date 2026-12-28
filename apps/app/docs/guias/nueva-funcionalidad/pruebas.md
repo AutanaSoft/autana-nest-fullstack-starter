@@ -2,8 +2,8 @@
 
 Anterior: [Esquema y formulario](./esquema-y-formulario.md) · [Visión general](./README.md)
 
-Ejemplos que aplican [Pruebas](../../../arquitectura/08-conceptos-transversales.md#pruebas). Cada prueba declara con
-`server.use(...)` las respuestas de MSW que necesita.
+Cada prueba declara con `server.use(...)` las respuestas de MSW que necesita. La sesión se simula con `mockSession`, que
+evita heredar el estado de la prueba anterior, y `window.matchMedia`, que jsdom no implementa, con `stubMatchMedia`.
 
 ## Unitaria de `api/`
 

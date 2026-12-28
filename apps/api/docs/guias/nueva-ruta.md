@@ -1,7 +1,7 @@
 # Definir una ruta en el backend
 
-Ejemplo genérico de una operación con `<resource>` y `<action>`, que ilustra las reglas de
-[Conceptos transversales](../../arquitectura/08-conceptos-transversales.md).
+Ejemplo genérico de una operación con `<resource>` y `<action>`. Los límites que aplica están en la
+[arquitectura de la API](../../ARCHITECTURE.md#límites).
 
 ## Controlador
 
@@ -36,6 +36,8 @@ export class <Resource>Controller {
 
 - `@ResponseSchema(schema, status)` serializa la respuesta con el esquema y lo publica en la documentación. El estado
   por defecto es `200`; una creación indica `201`.
+- Declara los campos públicos con `z.object()`, que descarta los demás. `z.strictObject()` convierte un campo adicional
+  en un `500` y `.passthrough()` lo deja salir.
 - Si el esquema debe aparecer con nombre en `components.schemas`, añádelo a `src/common/openapi/openapi-schemas.ts`.
 - Un `DELETE` sin cuerpo usa `@HttpCode(204)` y `@ApiNoContentResponse()` en lugar de `@ResponseSchema`.
 - Con un cuerpo, añade `@Body({ schema: <action>Schema }) values: <Action>Values` y el error `INVALID_<RESOURCE>` del
