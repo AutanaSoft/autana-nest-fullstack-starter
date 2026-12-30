@@ -25,7 +25,7 @@
   "dependencies": {
     "@autana/contracts": "^0.0.0",
     "@autana/database": "^0.0.0",
-    "@better-auth/drizzle-adapter": "^1.7.27",
+    "@better-auth/drizzle-adapter": "^1.7.32",
     "@nestjs/common": "^12.7.6",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.7.6",
